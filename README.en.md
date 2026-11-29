@@ -63,10 +63,11 @@ It bundles a trimmed OpenJDK runtime so the device can create and run Vanilla, P
 | Vanilla | Mojang `launchermeta` manifest |
 | Paper / Folia | `fill.papermc.io` v3 |
 | Purpur | `api.purpurmc.org` v2 |
+| Gale | `galemc.org/api/v2/builds` |
 
 This app **does not bundle any server software**; all server jars are downloaded on demand from the sources above when an instance is created.
 
-A mirror or proxy prefix can be configured under "Settings → Advanced".
+A mirror or proxy prefix can be configured under "Settings → Advanced". Gale's jar is only published on GitHub Releases, which may be slow or unreachable from some networks — fill in a "GitHub proxy prefix" (e.g. `https://gh-proxy.com/`) on the same page, or use Paper / Purpur / Folia instead.
 
 ## Skin Forge
 

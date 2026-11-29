@@ -45,6 +45,7 @@ object ServerProvider {
             ServerType.PAPER -> paperVersions("paper")
             ServerType.FOLIA -> paperVersions("folia")
             ServerType.PURPUR -> purpurVersions()
+            ServerType.GALE -> galeVersions()
         }
         val stable = raw.filter { VersionUtil.isStable(it) }
         if (stable.isEmpty()) {
@@ -74,6 +75,7 @@ object ServerProvider {
         ServerType.PAPER -> paperDownload("paper", version)
         ServerType.FOLIA -> paperDownload("folia", version)
         ServerType.PURPUR -> purpurDownload(version)
+        ServerType.GALE -> galeDownload(version)
     }
 
     fun serverJarUrl(type: ServerType, version: String): String = when (type) {
@@ -81,6 +83,7 @@ object ServerProvider {
         ServerType.PAPER -> paperJar("paper", version)
         ServerType.FOLIA -> paperJar("folia", version)
         ServerType.PURPUR -> "$PURPUR_API/purpur/$version/latest/download"
+        ServerType.GALE -> galeJar(version)
     }
 
     // ---------------- Vanilla ----------------
@@ -179,6 +182,65 @@ object ServerProvider {
             ?.jsonObject?.get("url")?.jsonPrimitive?.content
             ?: throw RuntimeException(t("%s %s 无下载地址", project, version))
     }
+
+    // ---------------- Gale ----------------
+
+    /**
+     * Gale 官方构建清单：`galemc.org` 的 v2 API。
+     * 每个 release 直接给出 jar 地址与大小（背后是 GitHub Release 资产），
+     * 不需要再自己拼 tag / 资产名。
+     */
+    private const val GALE_API = "https://www.galemc.org/api/v2"
+
+    private data class GaleBuild(
+        val tag: String,
+        val mcVersion: String,
+        val jarUrl: String,
+        val jarSize: Long,
+    )
+
+    @Volatile
+    private var galeCache: List<GaleBuild>? = null
+
+    private fun galeBuilds(): List<GaleBuild> {
+        galeCache?.let { return it }
+        val arr = json.parseToJsonElement(Http.get("$GALE_API/builds"))
+            .jsonObject["releases"]?.jsonArray ?: return emptyList()
+        val out = arr.mapNotNull { el ->
+            val o = el.jsonObject
+            val tag = o["tagName"]?.jsonPrimitive?.content ?: return@mapNotNull null
+            val name = o["name"]?.jsonPrimitive?.content.orEmpty()
+            // 26.2-R2.3.0 → 26.2；早期版本 name 形如 "v0.6.10 (MC 1.20.1)"
+            val mc = tag.substringBefore("-R").takeIf { it.isNotBlank() && it[0].isDigit() }
+                ?: Regex("\\(MC ([0-9][^)]*)\\)").find(name)?.groupValues?.get(1)?.trim()
+                ?: return@mapNotNull null
+            val url = o["jarDownloadUrl"]?.jsonPrimitive?.content ?: return@mapNotNull null
+            GaleBuild(
+                tag = tag,
+                mcVersion = mc,
+                jarUrl = url,
+                jarSize = o["jarSize"]?.jsonPrimitive?.content?.toLongOrNull() ?: 0L,
+            )
+        }
+        if (out.isEmpty()) throw RuntimeException(t("Gale 没有可用版本，请稍后重试"))
+        galeCache = out
+        return out
+    }
+
+    /** 同一 MC 版本只保留清单里的第一条（API 已按发布时间倒序 = 最新构建） */
+    private fun galeVersions(): List<String> = galeBuilds().map { it.mcVersion }.distinct()
+
+    private fun galePick(version: String): GaleBuild =
+        galeBuilds().firstOrNull { it.mcVersion == version }
+            ?: throw RuntimeException(t("Gale 没有 %s 的构建", version))
+
+    private fun galeDownload(version: String): ServerDownload {
+        val b = galePick(version)
+        // 上游只提供大小，没有校验和；下载时按大小校验
+        return ServerDownload(url = b.jarUrl, size = b.jarSize)
+    }
+
+    private fun galeJar(version: String): String = galePick(version).jarUrl
 
     // ---------------- Purpur ----------------
 

@@ -49,9 +49,19 @@ object ServerInstaller {
         jar
     }
 
-    /** 若设置了镜像/代理前缀，则拼接（留空使用官方源） */
+    /**
+     * 需要时给出实际下载地址：
+     *  1. GitHub 上的文件（Gale 的 jar 就在 GitHub Releases）先套「GitHub 代理」，
+     *     因为国内直连经常很慢甚至失败；
+     *  2. 若还配置了通用镜像前缀，再整体加在最前面（留空则用官方源）。
+     */
     private fun withMirror(url: String): String {
-        val m = Settings.mirrorBase
-        return if (m.isBlank()) url else m.trimEnd('/') + "/" + url
+        val proxied = if (url.contains("github.com") && Settings.ghProxy.isNotBlank()) {
+            Settings.ghProxy.trimEnd('/') + "/" + url
+        } else {
+            url
+        }
+        val m = Settings.mirrorBase.trimEnd('/')
+        return if (m.isBlank()) proxied else "$m/$proxied"
     }
 }

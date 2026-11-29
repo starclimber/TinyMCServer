@@ -87,6 +87,8 @@ fun PluginImportScreen(vm: AppViewModel, nav: NavController, id: String) {
         ServerType.PAPER -> "paper"
         ServerType.PURPUR -> "purpur"
         ServerType.FOLIA -> "folia"
+        // Gale 是 Paper 的分支，插件生态一致，按 paper 过滤即可
+        ServerType.GALE -> "paper"
         ServerType.VANILLA -> ""
     }
     var query by remember { mutableStateOf("") }

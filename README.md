@@ -64,10 +64,11 @@
 | Vanilla | Mojang `launchermeta` manifest |
 | Paper / Folia | `fill.papermc.io` v3 |
 | Purpur | `api.purpurmc.org` v2 |
+| Gale | `galemc.org/api/v2/builds` |
 
 本应用**不内置任何服务端程序**，所有服务端 jar 均在创建实例时按需从上述来源下载。
 
-可在「设置 → 高级」中配置镜像或代理前缀。
+可在「设置 → 高级」中配置镜像或代理前缀。Gale 的 jar 只发布在 GitHub Releases 上，国内直连可能很慢甚至失败，建议在同一页填「GitHub 代理前缀」（如 `https://gh-proxy.com/`），或改用 Paper / Purpur / Folia。
 
 ## 皮肤工坊
 

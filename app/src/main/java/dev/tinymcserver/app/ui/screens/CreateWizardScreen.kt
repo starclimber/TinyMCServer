@@ -180,6 +180,14 @@ fun CreateWizardScreen(vm: AppViewModel, nav: NavController, editId: String?) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                if (type == ServerType.GALE) {
+                    Text(
+                        t("Gale 的服务端文件托管在 GitHub，下载可能较慢甚至失败。建议先到「设置 → 高级」填写 GitHub 代理，或改用 Paper / Purpur / Folia。"),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 6.dp),
+                    )
+                }
                 if (!loadingVersions && versions.isEmpty()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(

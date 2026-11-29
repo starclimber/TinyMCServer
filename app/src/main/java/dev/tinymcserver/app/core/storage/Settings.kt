@@ -14,6 +14,15 @@ object Settings {
         get() = ctxHolder?.let { sp(it).getString("mirror_base", "") } ?: ""
         set(v) { ctxHolder?.let { sp(it).edit().putString("mirror_base", v).apply() } }
 
+    /**
+     * GitHub 代理前缀（可为空）。
+     * Gale 这类只把 jar 放在 GitHub Releases 的服务端，国内直连常常很慢甚至失败，
+     * 填一个代理前缀（如 https://gh-proxy.com/）后会自动套在 GitHub 下载地址前面。
+     */
+    var ghProxy: String
+        get() = ctxHolder?.let { sp(it).getString("gh_proxy", "") } ?: ""
+        set(v) { ctxHolder?.let { sp(it).edit().putString("gh_proxy", v).apply() } }
+
     // RCON 密码：Keystore 加密后存储
     fun setRconPassword(ctx: Context, plain: String) {
         val enc = if (plain.isBlank()) "" else CryptoUtil.encrypt(plain)

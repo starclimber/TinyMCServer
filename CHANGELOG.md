@@ -5,6 +5,21 @@
 
 ---
 
+## [1.4.4] — 2026-11-29
+
+### 新增 / Added
+
+- **新增 Gale 服务端**：创建实例时可选的第四种高性能服务端（Paper 的分支，行为不变、专注性能）。版本列表与下载信息取自 Gale 官方接口 `galemc.org/api/v2/builds`，同一 MC 版本自动取最新构建；插件搜索按 Paper 生态过滤，Gale 上可用的插件同样能装。
+  **Gale server support**: a fourth high-performance option when creating an instance (a Paper fork focused on performance, no behaviour changes). Versions and download URLs come from Gale's official `galemc.org/api/v2/builds` endpoint, always picking the newest build per Minecraft version; plugin search filters by the Paper ecosystem, so Paper-compatible plugins work here too.
+- **GitHub 代理**：Gale 的 jar 只发布在 GitHub Releases 上，国内直连常常很慢甚至失败。高级设置里新增「GitHub 代理前缀」（例如 `https://gh-proxy.com/`），填好后所有 GitHub 下载地址会自动套上代理；创建 Gale 实例时也会直接提示这一点，并建议改选 Paper / Purpur / Folia。
+  **GitHub proxy**: Gale publishes its jar only on GitHub Releases, which is often slow or unreachable from mainland China. Advanced settings now has a "GitHub proxy prefix" field (e.g. `https://gh-proxy.com/`); once set, every GitHub download URL is routed through it. The create wizard also shows a warning when Gale is selected, suggesting Paper / Purpur / Folia as alternatives.
+
+### 变更 / Changed
+
+- 版本号 `1.4.3` → `1.4.4`（versionCode 19）。
+
+---
+
 ## [1.4.3] — 2026-11-25
 
 ### 新增 / Added

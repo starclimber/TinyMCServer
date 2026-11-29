@@ -39,6 +39,7 @@ fun AdvancedSettingsScreen(vm: AppViewModel, nav: NavController) {
     Settings.attach(ctx)
     var rcon by remember { mutableStateOf(Settings.getRconPassword(ctx)) }
     var mirror by remember { mutableStateOf(Settings.mirrorBase) }
+    var ghProxy by remember { mutableStateOf(Settings.ghProxy) }
 
     Scaffold(
         topBar = {
@@ -66,6 +67,20 @@ fun AdvancedSettingsScreen(vm: AppViewModel, nav: NavController) {
                 LabeledField(t("镜像前缀"), mirror, { mirror = it })
                 Button(
                     onClick = { Settings.mirrorBase = mirror.trim(); vm.toast(t("已保存镜像设置")) },
+                    modifier = Modifier.padding(top = 6.dp),
+                ) { Text(t("保存")) }
+            }
+
+            // Gale 的 jar 只发布在 GitHub Releases，国内直连常常很慢甚至失败
+            FieldCard {
+                Text(
+                    t("Gale 等把文件放在 GitHub 的服务端，下载可能很慢甚至失败。填写 GitHub 代理前缀（如 https://gh-proxy.com/）即可加速。"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                LabeledField(t("GitHub 代理前缀"), ghProxy, { ghProxy = it })
+                Button(
+                    onClick = { Settings.ghProxy = ghProxy.trim(); vm.toast(t("已保存 GitHub 代理")) },
                     modifier = Modifier.padding(top = 6.dp),
                 ) { Text(t("保存")) }
             }

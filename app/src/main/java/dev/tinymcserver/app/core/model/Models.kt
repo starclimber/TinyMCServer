@@ -8,7 +8,8 @@ enum class ServerType(val key: String, val display: String) {
     VANILLA("vanilla", "Vanilla"),
     PAPER("paper", "Paper"),
     PURPUR("purpur", "Purpur"),
-    FOLIA("folia", "Folia");
+    FOLIA("folia", "Folia"),
+    GALE("gale", "Gale");
 
     companion object {
         fun fromKey(k: String): ServerType = entries.firstOrNull { it.key == k } ?: VANILLA
