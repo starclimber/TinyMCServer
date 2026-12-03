@@ -28,6 +28,7 @@ It bundles a trimmed OpenJDK runtime so the device can create and run Vanilla, P
 - **Plugin manager**: search and install plugins from Modrinth, with download integrity checks, progress and cancel.
 - **Datapacks**: the console's "Import datapack" page mirrors the plugin page — pick a local `.zip`, download by link, search Modrinth, or manage what's installed; files land in the current world's `datapacks/` and apply after a server restart.
 - **Backups & player management**: back up / restore instances, manage whitelist / OP / ban lists.
+- **Storage usage**: left of "Backup" in the console, measured per instance — World / Datapacks / Plugins / Backups / Logs / Server and other. Tap a band on the bar or a row in the list to see that category's size and share. Old backups can be trimmed to the newest 3 in one tap and logs cleared entirely, with the freed space reported right away.
 - **Skin Forge**: deterministically generate a 64×64 Minecraft Java skin from a "seed + style", exportable as PNG.
 - **frp tunneling**: expose the phone-hosted server to the internet, configurable via form / TOML / INI, and auto-started together with the server.
 - **Background reliability**: foreground service + WakeLock + WifiLock + battery-optimization whitelist guidance.

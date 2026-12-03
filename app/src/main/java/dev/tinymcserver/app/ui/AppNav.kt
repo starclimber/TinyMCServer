@@ -47,6 +47,7 @@ import dev.tinymcserver.app.ui.screens.PluginImportScreen
 import dev.tinymcserver.app.ui.screens.ServerConfigScreen
 import dev.tinymcserver.app.ui.screens.SettingsScreen
 import dev.tinymcserver.app.ui.screens.SkinForgeScreen
+import dev.tinymcserver.app.ui.screens.StorageUsageScreen
 import dev.tinymcserver.app.ui.screens.TriggerEditScreen
 import dev.tinymcserver.app.ui.screens.TriggerListScreen
 import dev.tinymcserver.app.ui.screens.TriggerLogScreen
@@ -151,6 +152,10 @@ fun AppNav() {
                 "backups/{id}",
                 arguments = listOf(navArgument("id") { type = NavType.StringType }),
             ) { e -> BackupScreen(vm, nav, e.arguments?.getString("id").orEmpty()) }
+            composable(
+                "storage/{id}",
+                arguments = listOf(navArgument("id") { type = NavType.StringType }),
+            ) { e -> StorageUsageScreen(vm, nav, e.arguments?.getString("id").orEmpty()) }
             composable(
                 "pluginimport/{id}",
                 arguments = listOf(navArgument("id") { type = NavType.StringType }),

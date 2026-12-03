@@ -5,6 +5,19 @@
 
 ---
 
+## [1.4.5] — 2026-12-03
+
+### 新增 / Added
+
+- **存储用量**：控制台「备份」左边新增「存储用量」，只统计当前实例自己的磁盘占用。顶部是一个彩色占用条，下面是对应的类别列表：世界、数据包、插件、备份、日志、服务端与其他；点占用条上的色块或列表里任何一类，都会显示这一类的大小和占实例的比例。备份与日志标着「可清理」——旧备份可以一键只保留最近 3 个，也能逐个删除；日志可以整体清空，正在运行的服务端不受影响、新日志继续写入。清理完立刻告诉你释放了多少空间。
+  **Storage usage**: a new "Storage usage" entry left of "Backup" in the console, measured for the current instance only. A coloured usage bar sits on top of a matching category list — World, Datapacks, Plugins, Backups, Logs, Server and other; tap a band on the bar or any row in the list to see that category's size and share of the instance. Backups and logs are marked "Cleanable": trim old backups to the newest 3 in one tap or delete them one by one, and clear all logs without affecting a running server — new logs keep being written. The freed space is reported as soon as the cleanup finishes.
+
+### 变更 / Changed
+
+- 版本号 `1.4.4` → `1.4.5`（versionCode 20）。
+
+---
+
 ## [1.4.4] — 2026-11-29
 
 ### 新增 / Added
