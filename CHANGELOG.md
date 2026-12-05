@@ -5,6 +5,19 @@
 
 ---
 
+## [1.4.6] — 2026-12-05
+
+### 新增 / Added
+
+- **卸载时可保留数据**：Android 10 及以上在卸载本应用时，对话框里会多出「保留应用数据」。勾选后实例列表、世界存档、插件、数据包与备份都留在设备上，重新安装直接接着用，不用重新下载服务端与 JRE。
+  **Keep data when uninstalling**: on Android 10 and later the uninstall dialog now offers "Keep app data". With it checked, the instance list, worlds, plugins, datapacks and backups stay on the device, so a reinstall picks up where you left off — no re-downloading the server jar or the JRE.
+
+### 变更 / Changed
+
+- 版本号 `1.4.5` → `1.4.6`（versionCode 21）。
+
+---
+
 ## [1.4.5] — 2026-12-03
 
 ### 新增 / Added

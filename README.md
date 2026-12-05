@@ -170,6 +170,8 @@
   files/instances/<id>/     # server.jar、eula.txt、server.properties、plugins/、world/、backups/
 ```
 
+卸载时 Android 10 及以上会询问是否保留应用数据；选择保留后，上面这些内容都会留在设备上，重新安装即可继续使用。
+
 ## 后台与保活
 
 服务端运行时启动前台服务（`stopWithTask=false`；为兼容 Android 15+ 对前台服务的时长限制，不声明 `dataSync` 类型）。
